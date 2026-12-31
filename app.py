@@ -26,14 +26,17 @@ def encode(src, dest):
                    check=True, timeout=100)
 
 def voice_file(text, path):
-    if not VOICE:
-        raise RuntimeError("A beszédmotor nincs telepítve.")
-    wav = path.with_suffix(".wav")
+    import asyncio
+    import edge_tts
+    audio = path.with_suffix(".voice.mp3")
     try:
-        subprocess.run([VOICE,"-v","hu","-s","145","-w",str(wav),"--stdin"],input=text.encode(),check=True,timeout=30)
-        encode(wav,path)
+        asyncio.run(edge_tts.Communicate(
+            text, "hu-HU-NoemiNeural"
+        ).save(str(audio)))
+        encode(audio, path)
     finally:
-        wav.unlink(missing_ok=True)
+        audio.unlink(missing_ok=True)
+
 
 def broadcast(path, runid):
     p = subprocess.Popen(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-re","-i",str(path),
