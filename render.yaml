@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: vibestation-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true
