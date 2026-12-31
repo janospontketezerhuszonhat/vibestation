@@ -53,9 +53,10 @@ def broadcast(path, runid):
     finally:
         if p.poll() is None: p.terminate()
         try: p.wait(timeout=3)
-        except subprocess.TimeoutExpired: p.kill(); p.wait()def loop():
-  def loop():  
-  global current, next_index
+        except subprocess.TimeoutExpired: p.kill(); p.wait()
+
+def loop():
+    global current, next_index
     last_run = -1
     while True:
         if not playing:
