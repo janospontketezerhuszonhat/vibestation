@@ -31,7 +31,7 @@ def voice_file(text, path):
     audio = path.with_suffix(".voice.mp3")
     try:
         asyncio.run(edge_tts.Communicate(
-            text, "hu-HU-NoemiNeural"
+            text, "hu-HU-NoemiNeural", rate="-8%"
         ).save(str(audio)))
         encode(audio, path)
     finally:
